@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For U Kavya Jii | A Space of Sincerity</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Outfit (Rounded & modern) & Playfair Display (Premium, elegant serif) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at center, #0e091a 0%, #030206 100%); /* Deep space obsidian nebula */
+            overflow-x: hidden;
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* Premium custom glowing borders and text shadows */
+        .neon-glow-gold {
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        .text-neon-gold {
+            text-shadow: 0 0 12px rgba(245, 158, 11, 0.4);
+        }
+        .glass-dark-card {
+            background: rgba(11, 8, 20, 0.82);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Polaroid framing with exquisite shadow depth */
+        .polaroid-frame {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s, border-color 0.4s;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .polaroid-frame:hover {
+            transform: scale(1.05) rotate(1.5deg) translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            border-color: rgba(245, 158, 11, 0.25);
+        }
+
+        /* Seamless crossfade for page transitions */
+        .journal-page {
+            transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1), transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .journal-page.hidden-page {
+            opacity: 0;
+            transform: scale(0.97) translateY(12px);
+            pointer-events: none;
+            position: absolute;
+            width: 100%;
+        }
+
+        /* Pulsing/twinkling background particles */
+        @keyframes subtlePulse {
+            0%, 100% { opacity: 0.2; transform: scale(0.95); }
+            50% { opacity: 0.6; transform: scale(1.05); }
+        }
+        .star-ambient-pulse {
+            animation: subtlePulse 4s infinite ease-in-out;
+        }
+
+        /* Delicate custom scrollbar for explanation block */
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(245, 158, 11, 0.15);
+            border-radius: 999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(245, 158, 11, 0.4);
+        }
+    </style>
+</head>
+<body class="text-slate-300 selection:bg-amber-950/40 selection:text-amber-200 relative min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Atmospheric Starry & Gold Embers Background Canvas -->
+    <canvas id="starryCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <!-- Ambient Soundscape Controller (E-Minor Ambient Chimes) -->
+    <button id="audioBoxBtn" onclick="toggleCelestialSounds()" class="fixed bottom-6 right-6 z-50 bg-[#0d0a1b]/95 backdrop-blur border border-amber-500/10 text-amber-500/80 hover:text-white p-3.5 rounded-full shadow-lg transition-all duration-300 hover:scale-[1.05] flex items-center justify-center" title="Ambient Soundscape">
+        <i id="audioBoxIcon" class="fa-solid fa-volume-xmark text-sm"></i>
+    </button>
+
+    <!-- Top Navigation Timeline Stepper -->
+    <div class="fixed top-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 bg-black/50 px-5 py-2.5 rounded-full backdrop-blur border border-white/5 shadow-2xl">
+        <span onclick="setPage(0)" class="step-indicator cursor-pointer w-7 h-1.5 rounded-full bg-amber-500 transition-all duration-300" title="The Introduction"></span>
+        <span onclick="setPage(1)" class="step-indicator cursor-pointer w-2.5 h-1.5 rounded-full bg-slate-800 transition-all duration-300" title="The Honest Truth"></span>
+        <span onclick="setPage(2)" class="step-indicator cursor-pointer w-2.5 h-1.5 rounded-full bg-slate-800 transition-all duration-300" title="Shared Moments"></span>
+        <span onclick="setPage(3)" class="step-indicator cursor-pointer w-2.5 h-1.5 rounded-full bg-slate-800 transition-all duration-300" title="Sincere Promises"></span>
+        <span onclick="setPage(4)" class="step-indicator cursor-pointer w-2.5 h-1.5 rounded-full bg-slate-800 transition-all duration-300" title="Resolution"></span>
+    </div>
+
+    <!-- Main Content Stage -->
+    <main class="relative z-20 flex-grow flex items-center justify-center px-4 py-20 md:py-24">
+        <div class="w-full max-w-2xl relative min-h-[580px] flex items-center justify-center">
+
+            <!-- ================= PAGE 1: THE WELCOME ================= -->
+            <div id="page0" class="journal-page w-full">
+                <div class="text-center glass-dark-card rounded-2xl p-8 md:p-12 shadow-2xl border border-amber-500/10 relative overflow-hidden">
+                    <!-- Amber background aesthetic light flare -->
+                    <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-48 h-48 rounded-full bg-amber-500/5 filter blur-3xl"></div>
+
+                    <span class="text-[9px] tracking-[0.35em] uppercase text-amber-500/70 block font-semibold mb-6 star-ambient-pulse">A Quiet, Dedicated Space</span>
+                    
+                    <h1 class="text-4xl md:text-5xl font-light text-white serif-title tracking-tight mb-6">
+                        For U <span class="italic font-semibold text-amber-400 text-neon-gold underline decoration-1 underline-offset-8 decoration-amber-500/30">Kavya Jii</span>
+                    </h1>
+                    
+                    <p class="text-slate-400 text-sm md:text-base leading-relaxed mb-10 font-light max-w-md mx-auto">
+                        I know you are deeply upset with me right now, and your anger is completely justified. I built this quiet, honest space to clear the noise, explain everything with absolute sincerity, and give you the transparency you deserve.
+                    </p>
+                    
+                    <button onclick="setPage(1)" class="group px-8 py-3.5 bg-[#140f26]/80 hover:bg-[#1b1533] text-amber-400 text-xs font-semibold uppercase tracking-widest rounded-full border border-amber-500/15 hover:border-amber-400/30 shadow-md transition-all duration-300 transform hover:scale-[1.02]">
+                        Step Inside <i class="fa-solid fa-chevron-right ml-2 transition-transform group-hover:translate-x-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= PAGE 2: THE COMPLETE TRUTH ================= -->
+            <div id="page1" class="journal-page w-full hidden-page">
+                <div class="glass-dark-card rounded-2xl p-6 md:p-8 shadow-2xl border border-violet-500/10 relative">
+                    <div class="flex justify-between items-center border-b border-slate-900 pb-4 mb-6">
+                        <span class="text-[10px] tracking-widest uppercase text-amber-500 font-mono">01 // Complete Transparency</span>
+                        <span class="text-xs text-slate-500 font-mono">Page 2 of 5</span>
+                    </div>
+
+                    <h2 class="serif-title text-2xl text-white italic mb-4">What Actually Happened</h2>
+                    
+                    <div class="space-y-4 text-slate-300 text-xs md:text-sm leading-relaxed mb-8 max-h-[300px] overflow-y-auto pr-2 custom-scroll">
+                        <p>
+                            <strong>1. Regarding My Past:</strong> I have never been in any romantic relationship before. The "breakup" text and the proposal you read about were entirely part of a silly dare that another girl carried out. I had absolutely no emotional attachment, interest, or connection to it.
+                        </p>
+                        <p>
+                            <strong>2. Why the Delay in Sharing?</strong> Because that dare meant absolutely nothing to me, it slipped my mind entirely. It was completely irrelevant to my life, which is why I didn't think to tell you about it immediately.
+                        </p>
+                        <p>
+                            <strong>3. Sharing with You:</strong> The moment we met in person offline and it crossed my mind, I immediately told you. I did this because I respect you deeply and want to be 100% transparent about everything, no matter how trivial.
+                        </p>
+                        <p class="text-amber-400/85 italic font-light pt-2">
+                            I value the genuine chance you gave me too much to let outside drama or misunderstandings ruin it. My focus, energy, and efforts are dedicated entirely to you.
+                        </p>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-6">
+                        <button onclick="setPage(0)" class="text-slate-500 hover:text-white text-xs uppercase tracking-wider transition-colors">
+                            <i class="fa-solid fa-arrow-left mr-2"></i> Back
+                        </button>
+                        <button onclick="setPage(2)" class="px-6 py-2.5 bg-gradient-to-r from-amber-500/90 to-yellow-500/90 hover:from-amber-600 hover:to-yellow-600 text-slate-950 text-xs font-bold uppercase tracking-wider rounded-full shadow-lg transition-all duration-300">
+                            Our Memories <i class="fa-solid fa-arrow-right ml-2 text-slate-950"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PAGE 3: SHARED MOMENTS ================= -->
+            <div id="page2" class="journal-page w-full hidden-page">
+                <div class="glass-dark-card rounded-2xl p-6 md:p-8 shadow-2xl border border-amber-500/10">
+                    <div class="flex justify-between items-center border-b border-slate-900 pb-4 mb-5">
+                        <span class="text-[10px] tracking-widest uppercase text-amber-500 font-mono">02 // Safe & Comfortable Space</span>
+                        <span class="text-xs text-slate-500 font-mono">Page 3 of 5</span>
+                    </div>
+
+                    <h2 class="serif-title text-2xl text-white italic mb-2 text-center">How Happy We Are Together</h2>
+                    <p class="text-center text-slate-500 text-[9px] uppercase tracking-widest mb-6">No complications, just our genuine comfortable reality</p>
+
+                    <!-- Exquisite Polaroid Grid incorporating actual photos -->
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <!-- Polaroid 1 -->
+                        <div class="polaroid-frame bg-[#0a0714] p-2.5 rounded-lg flex flex-col items-center">
+                            <div class="w-full aspect-[4/5] rounded overflow-hidden bg-slate-950">
+                                <img src="9409.jpg.jpg" alt="Memory 1" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/0a0714/f59e0b?text=Unfiltered+Laughs'">
+                            </div>
+                            <span class="text-[9px] text-slate-400 italic mt-2 font-light">Unfiltered, genuine laughs</span>
+                        </div>
+
+                        <!-- Polaroid 2 -->
+                        <div class="polaroid-frame bg-[#0a0714] p-2.5 rounded-lg flex flex-col items-center">
+                            <div class="w-full aspect-[4/5] rounded overflow-hidden bg-slate-950">
+                                <img src="10003.jpg.jpg" alt="Memory 2" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/0a0714/f59e0b?text=Late+Night+Rides'">
+                            </div>
+                            <span class="text-[9px] text-slate-400 italic mt-2 font-light">Carefree late-night rides</span>
+                        </div>
+
+                        <!-- Polaroid 3 -->
+                        <div class="polaroid-frame bg-[#0a0714] p-2.5 rounded-lg flex flex-col items-center">
+                            <div class="w-full aspect-[4/5] rounded overflow-hidden bg-slate-950">
+                                <img src="IMG_20260523_221844948.jpg.jpg" alt="Memory 3" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/0a0714/f59e0b?text=Quiet+Conversations'">
+                            </div>
+                            <span class="text-[9px] text-slate-400 italic mt-2 font-light">Grounded, simple talks</span>
+                        </div>
+
+                        <!-- Polaroid 4 -->
+                        <div class="polaroid-frame bg-[#0a0714] p-2.5 rounded-lg flex flex-col items-center">
+                            <div class="w-full aspect-[4/5] rounded overflow-hidden bg-slate-950">
+                                <img src="8803.jpg.jpeg" alt="Memory 4" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x500/0a0714/f59e0b?text=Your+Safe+Space'">
+                            </div>
+                            <span class="text-[9px] text-slate-400 italic mt-2 font-light">Your comfortable, safe space</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <button onclick="setPage(1)" class="text-slate-500 hover:text-white text-xs uppercase tracking-wider transition-colors">
+                            <i class="fa-solid fa-arrow-left mr-2"></i> Back
+                        </button>
+                        <button onclick="setPage(3)" class="px-6 py-2.5 bg-gradient-to-r from-amber-500/90 to-yellow-500/90 hover:from-amber-600 hover:to-yellow-600 text-slate-950 text-xs font-bold uppercase tracking-wider rounded-full shadow-lg transition-all duration-300">
+                            Our Promises <i class="fa-solid fa-arrow-right ml-2 text-slate-950"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PAGE 4: SINCERE PROMISES ================= -->
+            <div id="page3" class="journal-page w-full hidden-page">
+                <div class="glass-dark-card rounded-2xl p-6 md:p-8 shadow-2xl border border-violet-500/10">
+                    <div class="flex justify-between items-center border-b border-slate-900 pb-4 mb-6">
+                        <span class="text-[10px] tracking-widest uppercase text-violet-400 font-mono">03 // Foundation of Trust</span>
+                        <span class="text-xs text-slate-500 font-mono">Page 4 of 5</span>
+                    </div>
+
+                    <h2 class="serif-title text-2xl text-white italic mb-3">Concrete Commitments</h2>
+                    <p class="text-slate-400 text-xs mb-6">My core promises to ensure your absolute peace of mind and trust:</p>
+
+                    <div class="space-y-4 mb-8">
+                        <!-- Promise 1 -->
+                        <div class="p-4 rounded-xl bg-slate-950/45 border border-amber-500/10 hover:border-amber-500/20 transition-all duration-300 flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-amber-500/10 text-amber-400 text-xs flex items-center justify-center font-bold mt-0.5">01</span>
+                            <div>
+                                <h4 class="text-xs font-semibold text-slate-200">Instant & Direct Transparency</h4>
+                                <p class="text-[11px] text-slate-400 mt-1">No matter how small, irrelevant, or trivial a detail seems, I will share it with you immediately. There will be no filter and no delay.</p>
+                            </div>
+                        </div>
+
+                        <!-- Promise 2 -->
+                        <div class="p-4 rounded-xl bg-slate-950/45 border border-amber-500/10 hover:border-amber-500/20 transition-all duration-300 flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-amber-500/10 text-amber-400 text-xs flex items-center justify-center font-bold mt-0.5">02</span>
+                            <div>
+                                <h4 class="text-xs font-semibold text-slate-200">My Focus Remains Solely on You</h4>
+                                <p class="text-[11px] text-slate-400 mt-1">Our connection is my complete priority. I have absolutely no room or patience for external drama, rumors, or distractions.</p>
+                            </div>
+                        </div>
+
+                        <!-- Promise 3 -->
+                        <div class="p-4 rounded-xl bg-slate-950/45 border border-amber-500/10 hover:border-amber-500/20 transition-all duration-300 flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-amber-500/10 text-amber-400 text-xs flex items-center justify-center font-bold mt-0.5">03</span>
+                            <div>
+                                <h4 class="text-xs font-semibold text-slate-200">Patience with Your Feelings</h4>
+                                <p class="text-[11px] text-slate-400 mt-1">I will never dismiss your anger or insecurities. I respect your space. Take all the time you need, and I will be here to listen whenever you're ready.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <button onclick="setPage(2)" class="text-slate-500 hover:text-white text-xs uppercase tracking-wider transition-colors">
+                            <i class="fa-solid fa-arrow-left mr-2"></i> Back
+                        </button>
+                        <button onclick="setPage(4)" class="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 text-xs font-bold uppercase tracking-wider rounded-full shadow-lg transition-all duration-300">
+                            Final Chapter <i class="fa-solid fa-arrow-right ml-2 text-slate-950"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= PAGE 5: RESOLUTION & RUNAWAY BUTTON ================= -->
+            <div id="page4" class="journal-page w-full hidden-page">
+                <div id="resolutionWrapper" class="glass-dark-card rounded-2xl p-6 md:p-8 shadow-2xl border border-amber-500/15 relative">
+                    
+                    <!-- BEFORE FORGIVEN STATE -->
+                    <div id="preForgiveState" class="transition-all duration-500 text-center">
+                        <span class="text-[10px] tracking-widest text-slate-500 uppercase font-mono block mb-2">04 // Moving Forward</span>
+                        <h3 class="serif-title text-2xl md:text-3xl text-white mb-4">
+                            Can we take a gentle, honest step forward, <span class="font-semibold text-amber-400 text-neon-gold italic">Kavya Jii</span>?
+                        </h3>
+                        <p class="text-xs text-slate-400 mb-6 max-w-sm mx-auto">Take your time and respond only when you feel ready. There is absolutely no pressure.</p>
+
+                        <!-- Setup Options Selector -->
+                        <div class="mb-6 max-w-sm mx-auto space-y-2 text-left">
+                            <label class="text-[9px] uppercase tracking-wider text-slate-500 font-mono mb-1 block">Choose your preferred comfort setup for our next talk:</label>
+                            
+                            <button onclick="selectOption(1, 'A Direct & Open Call 📞', 'A relaxed talk, free from rush, where we can listen to each other fully and clear the air.')" id="opt1" class="w-full text-left p-3 rounded-xl border border-slate-900 hover:border-amber-500/20 transition-all flex justify-between items-center bg-slate-950/20">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-200">A Direct & Open Call 📞</p>
+                                </div>
+                                <span id="check1" class="w-3.5 h-3.5 rounded-full border border-slate-800 flex items-center justify-center text-[8px] text-white"></span>
+                            </button>
+
+                            <button onclick="selectOption(2, 'A Quiet Coffee Outing ☕', 'Meeting at a peaceful, cozy spot where we can talk face-to-face and you can ask me anything.')" id="opt2" class="w-full text-left p-3 rounded-xl border border-slate-900 hover:border-amber-500/20 transition-all flex justify-between items-center bg-slate-950/20">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-200">A Quiet Coffee Outing ☕</p>
+                                </div>
+                                <span id="check2" class="w-3.5 h-3.5 rounded-full border border-amber-500 bg-amber-500 flex items-center justify-center text-[8px] text-slate-950"><i class="fa-solid fa-check"></i></span>
+                            </button>
+
+                            <button onclick="selectOption(3, 'A Peaceful Walk & Talk 🚶‍♀️', 'A simple walk to discuss everything in a relaxed, open-air environment at your pace.')" id="opt3" class="w-full text-left p-3 rounded-xl border border-slate-900 hover:border-amber-500/20 transition-all flex justify-between items-center bg-slate-950/20">
+                                <div>
+                                    <p class="text-xs font-semibold text-slate-200">A Peaceful Walk & Talk 🚶‍♀️</p>
+                                </div>
+                                <span id="check3" class="w-3.5 h-3.5 rounded-full border border-slate-800 flex items-center justify-center text-[8px] text-white"></span>
+                            </button>
+                        </div>
+
+                        <!-- Runaway Buttons -->
+                        <div class="relative min-h-[80px] flex items-center justify-center gap-4" id="buttonArea">
+                            <button id="yesBtn" onclick="onForgiveSuccess()" class="px-6 py-2.5 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-600 hover:to-yellow-500 text-slate-950 text-xs font-bold uppercase tracking-wider rounded-full shadow-lg transition-all duration-300 transform hover:scale-[1.03]">
+                                Let's talk things out. 👍
+                            </button>
+
+                            <button id="noBtn" class="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-slate-400 text-xs font-semibold uppercase tracking-wider rounded-full border border-slate-800 shadow-sm transition-all duration-200 focus:outline-none select-none">
+                                I need some time 😒
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- RECONNECTION PASS STATE -->
+                    <div id="forgivenState" class="hidden transition-all duration-500 text-center">
+                        <div class="mb-4">
+                            <span class="w-12 h-12 rounded-full border border-amber-500/20 flex items-center justify-center bg-[#140e2b] mx-auto text-amber-400">
+                                <i class="fa-solid fa-sparkles text-lg animate-pulse"></i>
+                            </span>
+                        </div>
+                        <h3 class="serif-title text-2xl font-light text-white mb-2">Thank you, Kavya Jii.</h3>
+                        <p class="text-slate-400 max-w-sm mx-auto text-[11px] leading-relaxed mb-6">
+                            I truly appreciate your willingness to talk. Whenever you are ready, let's connect through your preferred setup:
+                        </p>
+
+                        <!-- Elegant Golden Ticket Design -->
+                        <div class="bg-gradient-to-br from-[#120e24] to-[#04030a] rounded-xl p-5 text-white shadow-2xl max-w-xs mx-auto border border-amber-500/10 relative overflow-hidden">
+                            <!-- Ticket cutouts -->
+                            <div class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-[#030206] rounded-full border-r border-slate-900/40"></div>
+                            <div class="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-[#030206] rounded-full border-l border-slate-900/40"></div>
+                            
+                            <span class="text-[8px] font-mono tracking-[0.2em] text-amber-500 uppercase block">Clarity Conversation Pass</span>
+                            <h4 id="couponTitle" class="serif-title text-base font-semibold my-2 italic text-amber-200">A Quiet Coffee Outing ☕</h4>
+                            <p id="couponDesc" class="text-[9px] text-slate-400 font-light leading-relaxed px-2">Meeting at a peaceful, cozy spot where we can talk face-to-face and you can ask me anything.</p>
+                            
+                            <div class="h-[1px] border-t border-dashed border-slate-900 my-3 w-full"></div>
+                            <span class="text-[7px] font-mono text-slate-500 uppercase tracking-widest block">Whenever you're comfortable, let me know. ✨</span>
+                        </div>
+
+                        <button onclick="resetForgiveness()" class="mt-6 text-[9px] tracking-wider uppercase text-slate-500 hover:text-amber-400 transition-all underline decoration-1">
+                            Choose a different setup
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Simple, Elegant Footer -->
+    <footer class="relative z-20 pb-8 text-center text-[10px] tracking-widest uppercase text-slate-600">
+        <p>Grounded in Honesty &bull; &copy; 2026</p>
+    </footer>
+
+    <script>
+        const pages = document.querySelectorAll('.journal-page');
+        const indicators = document.querySelectorAll('.step-indicator');
+        let activePage = 0;
+
+        // Clean page navigation
+        function setPage(pageIndex) {
+            if (pageIndex < 0 || pageIndex >= pages.length) return;
+            
+            pages.forEach((page, idx) => {
+                if (idx === pageIndex) {
+                    page.classList.remove('hidden-page');
+                } else {
+                    page.classList.add('hidden-page');
+                }
+            });
+
+            indicators.forEach((indicator, idx) => {
+                if (idx === pageIndex) {
+                    indicator.className = "step-indicator cursor-pointer w-7 h-1.5 rounded-full bg-amber-500 transition-all duration-300";
+                } else {
+                    indicator.className = "step-indicator cursor-pointer w-2.5 h-1.5 rounded-full bg-slate-800 transition-all duration-300";
+                }
+            });
+
+            activePage = pageIndex;
+            // Play a soft dynamic note when sliding
+            triggerNote(261.63 + (pageIndex * 35), 0.8, 0.03); // Warm progressive scale
+        }
+
+        // Selection details
+        let selectedTitle = 'A Quiet Coffee Outing ☕';
+        let selectedDesc = 'Meeting at a peaceful, cozy spot jahan we can talk face-to-face and you can ask me anything directly.';
+
+        function selectOption(id, title, desc) {
+            selectedTitle = title;
+            selectedDesc = desc;
+
+            for(let i = 1; i <= 3; i++) {
+                const check = document.getElementById('check' + i);
+                const opt = document.getElementById('opt' + i);
+                if (i === id) {
+                    check.className = "w-3.5 h-3.5 rounded-full border border-amber-500 bg-amber-500 flex items-center justify-center text-[8px] text-slate-950";
+                    check.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    opt.classList.add('border-amber-500/20', 'bg-slate-950/40');
+                } else {
+                    check.className = "w-3.5 h-3.5 rounded-full border border-slate-800 flex items-center justify-center text-[8px] text-white";
+                    check.innerHTML = '';
+                    opt.classList.remove('border-amber-500/20', 'bg-slate-950/40');
+                }
+            }
+            triggerNote(220 * (1 + id * 0.25));
+        }
+
+        // Web Audio Synthesizer (Atmospheric Music Box)
+        let ctxAudio = null;
+        let ambientPlaying = false;
+        let ambientTimer = null;
+
+        function startAudio() {
+            if (!ctxAudio) {
+                ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function triggerNote(freq, dur = 1.4, volume = 0.04) {
+            startAudio();
+            if (!ctxAudio) return;
+
+            const osc = ctxAudio.createOscillator();
+            const gain = ctxAudio.createGain();
+
+            osc.type = 'triangle'; // Clean soothing sine-triangle hybrid
+            osc.frequency.setValueAtTime(freq, ctxAudio.currentTime);
+
+            gain.gain.setValueAtTime(0.001, ctxAudio.currentTime);
+            gain.gain.linearRampToValueAtTime(volume, ctxAudio.currentTime + 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctxAudio.currentTime + dur);
+
+            osc.connect(gain);
+            gain.connect(ctxAudio.destination);
+
+            osc.start();
+            osc.stop(ctxAudio.currentTime + dur);
+        }
+
+        const melodyKeys = [220, 277.18, 329.63, 440, 554.37, 659.25];
+        let stepCount = 0;
+
+        function toggleCelestialSounds() {
+            startAudio();
+            const btn = document.getElementById('audioBoxBtn');
+            const icon = document.getElementById('audioBoxIcon');
+
+            if (ambientPlaying) {
+                clearInterval(ambientTimer);
+                ambientPlaying = false;
+                icon.className = 'fa-solid fa-volume-xmark text-sm';
+                btn.classList.remove('bg-amber-500', 'text-slate-950', 'neon-glow-gold');
+            } else {
+                ambientPlaying = true;
+                icon.className = 'fa-solid fa-volume-high text-sm animate-pulse text-slate-950';
+                btn.classList.add('bg-amber-500', 'text-slate-950', 'neon-glow-gold');
+
+                // Starry high-pitched melody generator
+                ambientTimer = setInterval(() => {
+                    const nextPitch = melodyKeys[stepCount % melodyKeys.length];
+                    triggerNote(nextPitch, 2.0, 0.025);
+                    stepCount++;
+                }, 1300);
+            }
+        }
+
+        // Runaway Button logic
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        let displacementCounter = 0;
+
+        const honestPleadingSentences = [
+            "Your feelings are completely valid... 🥺",
+            "Can we make it up? 👉👈",
+            "I am ready to listen.",
+            "No rush, please take your time...",
+            "We are so happy together, remember?",
+            "Let's clear the air when you're ready."
+        ];
+
+        function makeButtonFlee() {
+            displacementCounter++;
+            const wrapperArea = document.getElementById('buttonArea');
+            const width = wrapperArea.offsetWidth;
+            const height = wrapperArea.offsetHeight;
+
+            const safetyBoundX = (width / 2) - 60;
+            const minBoundX = -(width / 2) + 60;
+            const safetyBoundY = (height / 2) - 30;
+            const minBoundY = -(height / 2) + 30;
+
+            const randomX = Math.floor(Math.random() * (safetyBoundX - minBoundX + 1)) + minBoundX;
+            const randomY = Math.floor(Math.random() * (safetyBoundY - minBoundY + 1)) + minBoundY;
+
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+            // Inflate Yes button cleanly to emphasize comfort
+            const growthFactor = 1 + (displacementCounter * 0.12);
+            yesBtn.style.transform = `scale(${growthFactor})`;
+            yesBtn.style.fontSize = `${12 + (displacementCounter * 1.2)}px`;
+
+            const textIdx = (displacementCounter - 1) % honestPleadingSentences.length;
+            noBtn.innerText = honestPleadingSentences[textIdx];
+
+            triggerNote(180 + (displacementCounter * 15), 0.3, 0.04);
+        }
+
+        noBtn.addEventListener('mouseover', makeButtonFlee);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            makeButtonFlee();
+        });
+
+        // Resolution Trigger
+        function onForgiveSuccess() {
+            document.getElementById('preForgiveState').classList.add('hidden');
+            document.getElementById('forgivenState').classList.remove('hidden');
+
+            document.getElementById('couponTitle').innerText = selectedTitle;
+            document.getElementById('couponDesc').innerText = selectedDesc;
+
+            // Harmonious chord chime
+            const victoryArpeggio = [220, 277.18, 329.63, 440, 554.37];
+            victoryArpeggio.forEach((note, idx) => {
+                setTimeout(() => {
+                    triggerNote(note, 2.5, 0.05);
+                }, idx * 140);
+            });
+
+            isCelebrating = true;
+            triggerStarryExplosion();
+        }
+
+        function resetForgiveness() {
+            displacementCounter = 0;
+            noBtn.style.transform = 'translate(0px, 0px)';
+            noBtn.innerText = "I need some time 😒";
+            yesBtn.style.transform = 'scale(1)';
+            yesBtn.style.fontSize = '12px';
+
+            document.getElementById('preForgiveState').classList.remove('hidden');
+            document.getElementById('forgivenState').classList.add('hidden');
+            isCelebrating = false;
+        }
+
+        // Golden Embers and Twinkling Stars Background Canvas Engine
+        const starryCanvas = document.getElementById('starryCanvas');
+        const drawCtx = starryCanvas.getContext('2d');
+        let sparks = [];
+        let isCelebrating = false;
+
+        function resizeStarsWorkspace() {
+            starryCanvas.width = window.innerWidth;
+            starryCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeStarsWorkspace);
+        resizeStarsWorkspace();
+
+        class GoldAmberSparkle {
+            constructor(isNovaExplosion = false) {
+                this.isNovaExplosion = isNovaExplosion;
+                this.x = isNovaExplosion ? window.innerWidth / 2 : Math.random() * window.innerWidth;
+                this.y = isNovaExplosion ? window.innerHeight * 0.72 : window.innerHeight + 15;
+                
+                this.size = Math.random() * (isNovaExplosion ? 4.5 : 2) + 1;
+                this.speedY = isNovaExplosion ? (Math.random() * -11 - 3) : (Math.random() * -0.7 - 0.2);
+                this.speedX = isNovaExplosion ? (Math.random() * 8 - 4) : (Math.random() * 0.4 - 0.2);
+                this.opacity = 1;
+
+                const colorVariations = [
+                    'rgba(245, 158, 11, ',   // Premium Amber Gold
+                    'rgba(251, 191, 36, ',   // Pure Sun Yellow
+                    'rgba(254, 243, 199, ',  // Stardust Cream
+                    'rgba(196, 181, 253, '   // Pastel Lavender
+                ];
+                this.chosenColor = colorVariations[Math.floor(Math.random() * colorVariations.length)];
+                this.waveOffset = Math.random() * 100;
+                this.waveSpeed = Math.random() * 0.01 + 0.005;
+            }
+
+            render() {
+                drawCtx.save();
+                drawCtx.beginPath();
+                drawCtx.fillStyle = this.chosenColor + this.opacity + ')';
+                drawCtx.shadowBlur = this.isNovaExplosion ? 12 : 4;
+                drawCtx.shadowColor = this.chosenColor + '0.5)';
+
+                drawCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                drawCtx.fill();
+                drawCtx.restore();
+            }
+
+            advance() {
+                this.y += this.speedY;
+                if (this.isNovaExplosion) {
+                    this.x += this.speedX;
+                    this.speedY += 0.08; // Gentle gravity
+                    this.opacity -= 0.012;
+                } else {
+                    this.waveOffset += this.waveSpeed;
+                    this.x += Math.sin(this.waveOffset) * 0.22;
+                    this.opacity -= 0.001;
+                }
+            }
+        }
+
+        function spawnAmbientDust() {
+            if (sparks.length < 60) {
+                sparks.push(new GoldAmberSparkle(false));
+            }
+        }
+
+        function triggerStarryExplosion() {
+            for (let i = 0; i < 120; i++) {
+                sparks.push(new GoldAmberSparkle(true));
+            }
+        }
+
+        // Core animation runner
+        function runSpaceLoop() {
+            drawCtx.clearRect(0, 0, starryCanvas.width, starryCanvas.height);
+            
+            if (Math.random() < 0.16) {
+                spawnAmbientDust();
+            }
+
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                sparks[i].advance();
+                sparks[i].render();
+
+                if (sparks[i].opacity <= 0 || sparks[i].y < -20 || sparks[i].x < -20 || sparks[i].x > starryCanvas.width + 20) {
+                    sparks.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(runSpaceLoop);
+        }
+
+        window.onload = function() {
+            runSpaceLoop();
+            selectOption(2, 'A Quiet Coffee Outing ☕', 'Meeting at a peaceful, cozy spot where we can talk face-to-face and you can ask me anything.');
+        }
+    </script>
+</body>
+</html>
